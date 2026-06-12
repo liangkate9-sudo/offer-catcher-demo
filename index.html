@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Offer 捕手：面向学生的 AI 求职匹配智能体">
+  <title>Offer 捕手 | AI 求职匹配智能体</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Offer 捕手首页">
+      <span class="brand-mark">O</span>
+      <span>Offer 捕手</span>
+    </a>
+    <nav>
+      <a href="#diagnosis">智能诊断</a>
+      <a href="#matches">岗位推荐</a>
+      <a href="#optimize">简历优化</a>
+    </nav>
+    <button class="ghost-btn" id="resetBtn">重置体验</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> FOR STUDENTS · AI CAREER AGENT</div>
+        <h1>别在海量岗位里<br><em>碰运气</em></h1>
+        <p>上传简历，Offer 捕手会理解你的能力、经历与职业偏好，筛出真正值得投递的岗位，并告诉你如何提高初筛命中率。</p>
+        <div class="hero-actions">
+          <button class="primary-btn" data-scroll="#diagnosis">开始智能匹配 <span>→</span></button>
+          <button class="text-btn" id="loadSampleHero">使用示例简历体验</button>
+        </div>
+        <div class="proof">
+          <div><strong>30 秒</strong><span>完成画像诊断</span></div>
+          <div><strong>6 维度</strong><span>解释岗位匹配</span></div>
+          <div><strong>可行动</strong><span>给出优化建议</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="floating-card card-a">
+          <span class="mini-icon">✓</span>
+          <div><small>技能匹配</small><strong>92%</strong></div>
+        </div>
+        <div class="floating-card card-b">
+          <span class="mini-icon accent">↑</span>
+          <div><small>简历命中率</small><strong>+24%</strong></div>
+        </div>
+        <div class="radar-card">
+          <div class="radar-head"><span>求职竞争力</span><strong>A-</strong></div>
+          <div class="radar">
+            <div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div>
+            <div class="radar-fill"></div>
+          </div>
+          <div class="radar-labels"><span>技能</span><span>经历</span><span>潜力</span><span>匹配</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section diagnosis-section" id="diagnosis">
+      <div class="section-heading">
+        <span class="step-tag">STEP 01</span>
+        <h2>让智能体先认识你</h2>
+        <p>粘贴简历内容并选择求职偏好，AI 将构建你的候选人画像。</p>
+      </div>
+      <div class="diagnosis-grid">
+        <div class="panel input-panel">
+          <div class="panel-title">
+            <div><span class="title-icon">01</span><strong>简历内容</strong></div>
+            <button class="link-btn" id="loadSampleBtn">填入示例</button>
+          </div>
+          <textarea id="resumeInput" aria-label="简历内容" placeholder="粘贴你的简历内容，例如：教育背景、实习经历、项目经历、技能证书……"></textarea>
+          <div class="field-row">
+            <label>意向方向
+              <select id="direction">
+                <option>产品 / 运营</option>
+                <option>数据分析</option>
+                <option>市场 / 品牌</option>
+                <option>技术开发</option>
+              </select>
+            </label>
+            <label>意向城市
+              <select id="city">
+                <option>不限</option>
+                <option>上海</option>
+                <option>北京</option>
+                <option>杭州</option>
+                <option>深圳</option>
+              </select>
+            </label>
+          </div>
+          <button class="primary-btn full" id="analyzeBtn">生成画像并匹配岗位 <span>→</span></button>
+          <p class="privacy-note">仅用于本次本地分析，不会上传或保存个人信息。</p>
+        </div>
+
+        <div class="panel profile-panel">
+          <div class="empty-state" id="emptyProfile">
+            <div class="scan-icon"><span></span></div>
+            <h3>等待生成候选人画像</h3>
+            <p>智能体会提取你的技能、优势、经历亮点和待补足项。</p>
+          </div>
+          <div class="profile-content hidden" id="profileContent">
+            <div class="profile-top">
+              <div><span class="overline">候选人画像</span><h3 id="profileTitle">增长型产品潜力者</h3></div>
+              <div class="score-circle"><strong id="profileScore">82</strong><span>竞争力</span></div>
+            </div>
+            <div class="profile-summary" id="profileSummary"></div>
+            <div class="profile-block"><span class="block-label">核心能力</span><div class="tags" id="skillTags"></div></div>
+            <div class="profile-block"><span class="block-label">经历亮点</span><ul id="highlightList"></ul></div>
+            <div class="profile-block warning"><span class="block-label">当前短板</span><p id="weaknessText"></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section matches-section" id="matches">
+      <div class="section-heading row-heading">
+        <div><span class="step-tag">STEP 02</span><h2>优先投值得投的岗位</h2><p>综合硬技能、经历、潜力、偏好与简历命中率排序。</p></div>
+        <div class="legend"><span><i class="great"></i>高匹配</span><span><i class="good"></i>可冲刺</span></div>
+      </div>
+      <div class="match-placeholder" id="matchPlaceholder">
+        <span>完成上一步诊断后，岗位推荐将在这里出现</span>
+      </div>
+      <div class="job-grid hidden" id="jobGrid"></div>
+    </section>
+
+    <section class="section optimize-section" id="optimize">
+      <div class="section-heading">
+        <span class="step-tag">STEP 03</span>
+        <h2>针对心仪岗位，精准改简历</h2>
+        <p>不是泛泛润色，而是根据目标岗位的筛选重点给出可直接使用的修改建议。</p>
+      </div>
+      <div class="optimize-shell">
+        <div class="optimize-empty" id="optimizeEmpty">
+          <div class="target-icon">◎</div>
+          <h3>请先在岗位推荐中选择一个目标岗位</h3>
+          <p>选择后将生成岗位关键词、缺口分析和简历改写建议。</p>
+        </div>
+        <div class="optimize-content hidden" id="optimizeContent">
+          <div class="target-bar">
+            <div><span>正在针对</span><h3 id="targetJob"></h3></div>
+            <div class="hit-rate"><span>预计初筛命中率</span><strong id="hitRate">76% → 90%</strong></div>
+          </div>
+          <div class="optimize-grid">
+            <article class="insight-card">
+              <span class="card-kicker">JD 关键词雷达</span>
+              <h4>招聘方最关注这些能力</h4>
+              <div class="keyword-list" id="keywordList"></div>
+            </article>
+            <article class="insight-card">
+              <span class="card-kicker">差距与行动</span>
+              <h4>投递前优先补齐</h4>
+              <ol id="gapList"></ol>
+            </article>
+            <article class="rewrite-card">
+              <div><span class="card-kicker">AI 改写建议</span><h4>把“做过”改成“做成”</h4></div>
+              <div class="rewrite-box before"><span>原描述</span><p id="beforeText"></p></div>
+              <div class="rewrite-arrow">↓</div>
+              <div class="rewrite-box after"><span>推荐改写</span><p id="afterText"></p><button id="copyBtn">复制改写</button></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <span>OFFER CATCHER</span>
+      <h2>把时间留给真正适合你的机会</h2>
+      <p>AI 负责缩小搜索范围、解释匹配依据；最终选择始终由你决定。</p>
+      <button class="primary-btn light" data-scroll="#diagnosis">重新开始匹配 <span>↑</span></button>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">已复制到剪贴板</div>
+  <script src="app.js"></script>
+</body>
+</html>
